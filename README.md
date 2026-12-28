@@ -1,6 +1,6 @@
 # Rattle in a container
 
-Images of [Rattle](https://github.com/rattle-foundation/rattle) 0.1.0-preview.3, a Rust-like language whose contracts can be proved, and of antt, the proof checker behind it. They are built from the files of the release, whose SHA-256 is checked before anything is unpacked. Nothing else is downloaded.
+Images of [Rattle](https://github.com/rattle-foundation/rattle) 0.1.0-preview.4, a Rust-like language whose contracts can be proved, and of antt, the proof checker behind it. They are built from the files of the release, whose SHA-256 is checked before anything is unpacked. Nothing else is downloaded.
 
 **This is an early preview, and nobody has audited it.** Use it only on code that you trust. Rattle is not affiliated with or endorsed by Anthropic PBC.
 
@@ -26,9 +26,9 @@ docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work" ghcr.io/rattle-founda
 
 | Image | Tag | What it holds | Download |
 |---|---|---|---|
-| `ghcr.io/rattle-foundation/rattle` | `0.1.0-preview.3`, `latest` | compiler, `cargo-rattle`, `antt`, the standard library and the proof kit | about 730 MB |
-| `ghcr.io/rattle-foundation/rattle` | `0.1.0-preview.3-light`, `light` | the same without the proof kit: `new`, `build`, `run` and `check`, but no `prove` | about 140 MB |
-| `ghcr.io/rattle-foundation/antt` | `0.1.0-preview.3`, `latest` | `antt` only | about 60 MB |
+| `ghcr.io/rattle-foundation/rattle` | `0.1.0-preview.4`, `latest` | compiler, `cargo-rattle`, `antt`, the standard library and the proof kit | about 730 MB |
+| `ghcr.io/rattle-foundation/rattle` | `0.1.0-preview.4-light`, `light` | the same without the proof kit: `new`, `build`, `run` and `check`, but no `prove` | about 140 MB |
+| `ghcr.io/rattle-foundation/antt` | `0.1.0-preview.4`, `latest` | `antt` only | about 60 MB |
 
 Only Linux on x86-64 with AVX2, which most processors since 2013 have. On a Mac with Apple silicon, Docker would have to emulate x86-64; use the [Homebrew tap](https://github.com/rattle-foundation/homebrew-tap) for antt instead.
 
@@ -41,7 +41,7 @@ jobs:
   prove:
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/rattle-foundation/rattle:0.1.0-preview.3
+      image: ghcr.io/rattle-foundation/rattle:0.1.0-preview.4
       options: --user 1001
     steps:
       - uses: actions/checkout@v4
@@ -52,7 +52,7 @@ jobs:
 
 The package of the release is in `/opt/rattle`, owned by root and read-only for you, and it is on `PATH`: `rattle`, `cargo-rattle`, `antt`. The base is `python:3.12-slim-bookworm` (Debian 12), pinned by digest and replaced every Monday by its newest build. `HOME` is `/home/rattle`; the antt cache is in `~/.cache/antt` inside the container, so it is gone when the container is. To keep it, add `-v rattle-cache:/home/rattle/.cache`.
 
-The images carry a build provenance and an SBOM (`docker buildx imagetools inspect ghcr.io/rattle-foundation/rattle:0.1.0-preview.3 --format '{{ json .Provenance }}'`).
+The images carry a build provenance and an SBOM (`docker buildx imagetools inspect ghcr.io/rattle-foundation/rattle:0.1.0-preview.4 --format '{{ json .Provenance }}'`).
 
 ## License
 

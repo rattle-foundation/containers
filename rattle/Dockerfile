@@ -1,12 +1,12 @@
 # syntax=docker/dockerfile:1
-# Rattle 0.1.0-preview.3 for Linux x86-64: compiler, standard library, cargo-rattle, antt.
+# Rattle 0.1.0-preview.4 for Linux x86-64: compiler, standard library, cargo-rattle, antt.
 # Targets: `full` (the default, with the proof kit in prove/) and `light` (without it: build and run only).
 # BASE is refreshed by the scheduled workflow; it stays pinned by digest.
 ARG BASE=python:3.12-slim-bookworm@sha256:632b142d1919e68b62ff253ce73cec78dc0ea7ae7809f096f50e36311ac3d0b2
 
 FROM ${BASE} AS fetch
-ARG URL=https://github.com/rattle-foundation/rattle/releases/download/v0.1.0-preview.3/rattle-x86_64-linux.tar.xz
-ARG SHA256=4da9a5f0d677e3e6c56fc35fc55dec74e419c25be3ac5f7b04e38fb0ba0eff5c
+ARG URL=https://github.com/rattle-foundation/rattle/releases/download/v0.1.0-preview.4/rattle-x86_64-linux.tar.xz
+ARG SHA256=28c8ecdd1abdf68c17d87b962b176458b3c00cf6e19b6eb7bab692b1baa77ef8
 # Nothing else is fetched: one download, checked against its SHA-256 before anything is unpacked.
 RUN python3 - <<'PY'
 import hashlib, os, shutil, tarfile, urllib.request
@@ -27,7 +27,7 @@ shutil.move("/pkg/prove", "/prove")
 PY
 
 FROM ${BASE} AS light
-ARG VERSION=0.1.0-preview.3
+ARG VERSION=0.1.0-preview.4
 LABEL org.opencontainers.image.title="rattle" \
       org.opencontainers.image.description="Rattle, a Rust-like language whose contracts can be proved (preview)" \
       org.opencontainers.image.version="${VERSION}" \

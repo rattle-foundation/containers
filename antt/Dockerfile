@@ -1,11 +1,11 @@
 # syntax=docker/dockerfile:1
-# antt 0.1.0-preview.3, the proof checker behind Rattle, for Linux x86-64.
+# antt 0.1.0-preview.4, the proof checker behind Rattle, for Linux x86-64.
 ARG BASE=debian:12-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c
 ARG FETCH_BASE=python:3.12-slim-bookworm@sha256:632b142d1919e68b62ff253ce73cec78dc0ea7ae7809f096f50e36311ac3d0b2
 
 FROM ${FETCH_BASE} AS fetch
-ARG URL=https://github.com/rattle-foundation/rattle/releases/download/v0.1.0-preview.3/antt-x86_64-linux.tar.gz
-ARG SHA256=0d610c7a03582c2f4adbfde75b0aad5bf6ad5a39b1fb2134cb286b6f2d9dda58
+ARG URL=https://github.com/rattle-foundation/rattle/releases/download/v0.1.0-preview.4/antt-x86_64-linux.tar.gz
+ARG SHA256=58c3b0c221d93696d17c6ba6f247399ae1dd7b561efd3242cf2f4f0254533e54
 RUN python3 - <<'PY'
 import hashlib, os, shutil, tarfile, urllib.request
 url, want = os.environ["URL"], os.environ["SHA256"]
@@ -23,7 +23,7 @@ shutil.move("/unpacked/" + folder, "/pkg")
 PY
 
 FROM ${BASE}
-ARG VERSION=0.1.0-preview.3
+ARG VERSION=0.1.0-preview.4
 LABEL org.opencontainers.image.title="antt" \
       org.opencontainers.image.description="antt, the proof checker behind Rattle (preview)" \
       org.opencontainers.image.version="${VERSION}" \
